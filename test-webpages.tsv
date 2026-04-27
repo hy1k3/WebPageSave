@@ -1,0 +1,9 @@
+# slug	source	format	sidecars	wait	width
+delayed-text	sample-page.html	pdf	pdf,txt,png	2.0	1280
+long-scroll	test-pages/long-scroll.html	webarchive	pdf,txt,png	1.0	1280
+feature-layout	test-pages/feature-layout.html	pdf	pdf,txt,png	1.0	1440
+canvas-report	test-pages/canvas-report.html	webarchive	pdf,txt,png	2.0	1280
+# external pages
+tweakers-instagram-dms	https://tweakers.net/nieuws/245721/dms-op-instagram-worden-straks-niet-meer-versleuteld-vanwege-kindveiligheid.html	webarchive	pdf,txt,png	3.0	1440
+reuters-meta-messenger	https://www.reuters.com/legal/government/meta-executive-warned-facebook-messenger-encryption-plan-was-so-irresponsible-2026-02-24/	webarchive	pdf,txt,png	3.0	1440
+console-nostr-apps	https://www.console.xyz/blog/5-best-nostr-apps-you-can-use-today	webarchive	pdf,txt,png	3.0	1440

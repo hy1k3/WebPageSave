@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Canvas Report Test</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: "Helvetica Neue", Arial, sans-serif;
+      background: linear-gradient(180deg, #f4f9fb, #ffffff);
+      color: #24323f;
+    }
+
+    main {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 40px 24px 64px;
+    }
+
+    .panel {
+      background: white;
+      border-radius: 24px;
+      padding: 24px;
+      box-shadow: 0 20px 40px rgba(36, 50, 63, 0.08);
+      margin-bottom: 24px;
+    }
+
+    canvas {
+      width: 100%;
+      height: auto;
+      border-radius: 16px;
+      background: #f7fbfd;
+      border: 1px solid rgba(36, 50, 63, 0.08);
+    }
+
+    .status {
+      font-size: 14px;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: #0f4c5c;
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <section class="panel">
+      <p class="status" id="status">Preparing chart...</p>
+      <h1>Canvas Report Fixture</h1>
+      <p>This page draws a small chart after a short delay. It helps confirm that waiting works and that the PNG backup preserves canvas output when needed.</p>
+    </section>
+
+    <section class="panel">
+      <canvas id="chart" width="860" height="340"></canvas>
+    </section>
+
+    <section class="panel">
+      <h2>Notes</h2>
+      <p>The text sidecar should capture these notes and the headings, while the visual exports should preserve the chart bars, labels, and final status text.</p>
+    </section>
+  </main>
+
+  <script>
+    const labels = ["Archive", "PDF", "TXT", "PNG"];
+    const values = [82, 91, 97, 88];
+
+    function drawChart() {
+      const canvas = document.getElementById("chart");
+      const ctx = canvas.getContext("2d");
+      const width = canvas.width;
+      const height = canvas.height;
+
+      ctx.clearRect(0, 0, width, height);
+      ctx.fillStyle = "#dcecf1";
+      ctx.fillRect(0, 0, width, height);
+
+      ctx.strokeStyle = "#bdd5dd";
+      ctx.lineWidth = 1;
+      for (let y = 40; y <= 280; y += 60) {
+        ctx.beginPath();
+        ctx.moveTo(70, y);
+        ctx.lineTo(width - 40, y);
+        ctx.stroke();
+      }
+
+      ctx.fillStyle = "#0f4c5c";
+      ctx.font = "600 15px Helvetica Neue";
+      ctx.fillText("Export health score", 70, 34);
+
+      values.forEach((value, index) => {
+        const x = 90 + index * 180;
+        const barHeight = value * 2;
+        const y = 290 - barHeight;
+
+        ctx.fillStyle = index % 2 === 0 ? "#0f4c5c" : "#d87c5b";
+        ctx.fillRect(x, y, 92, barHeight);
+
+        ctx.fillStyle = "#24323f";
+        ctx.font = "14px Helvetica Neue";
+        ctx.fillText(labels[index], x, 314);
+        ctx.fillText(String(value), x + 30, y - 10);
+      });
+
+      document.getElementById("status").textContent = "Chart drawn and ready";
+    }
+
+    setTimeout(drawChart, 900);
+  </script>
+</body>
+</html>

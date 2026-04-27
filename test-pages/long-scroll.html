@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Long Scroll Test</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #1d2935;
+      --accent: #0f4c5c;
+      --soft: #eef6f8;
+    }
+
+    body {
+      font-family: "Georgia", serif;
+      margin: 0;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at top left, #f7fbfc 0, #f7fbfc 25%, transparent 25%) 0 0 / 24px 24px,
+        linear-gradient(180deg, #fcfeff 0%, #eef6f8 100%);
+    }
+
+    header {
+      padding: 56px 24px 32px;
+      text-align: center;
+      background: linear-gradient(135deg, #0f4c5c, #2c7a7b);
+      color: white;
+    }
+
+    main {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 32px 24px 96px;
+    }
+
+    section {
+      margin-bottom: 28px;
+      padding: 24px;
+      border-radius: 18px;
+      background: rgba(255, 255, 255, 0.88);
+      box-shadow: 0 18px 36px rgba(15, 76, 92, 0.08);
+    }
+
+    h1, h2 {
+      margin-top: 0;
+    }
+
+    .facts {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 16px;
+      margin-top: 20px;
+    }
+
+    .fact {
+      padding: 16px;
+      border: 1px solid rgba(15, 76, 92, 0.15);
+      border-radius: 14px;
+      background: var(--soft);
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Long Scroll Test Page</h1>
+    <p>This page creates enough vertical content to test full-page PDF and PNG capture.</p>
+  </header>
+
+  <main>
+    <section>
+      <h2>Overview</h2>
+      <p>This fixture is intentionally long. It helps us see whether the exported PDF spans the full page height and whether the screenshot keeps the layout intact across multiple sections.</p>
+      <div class="facts">
+        <div class="fact"><strong>Goal</strong><br>Stress long rendering</div>
+        <div class="fact"><strong>Format check</strong><br>PDF, webarchive, txt, png</div>
+        <div class="fact"><strong>Expected</strong><br>Readable headings and body text</div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Section 1</h2>
+      <p>Paragraph one describes a timeline of saved pages, archived references, and future indexing tasks. Paragraph two repeats enough prose to create depth and make the text export easy to inspect afterward.</p>
+      <p>The text sidecar should include these sentences as plain searchable content. The webarchive should preserve the styling and the PDF should keep the section grouping clear.</p>
+    </section>
+
+    <section>
+      <h2>Section 2</h2>
+      <p>Every section uses the same visual rhythm with subtle shadows, roomy spacing, and strong contrast. That makes it easier to compare what each export format keeps or drops.</p>
+      <p>We also want enough content so that page breaks in PDF are meaningful rather than trivial.</p>
+    </section>
+
+    <section>
+      <h2>Section 3</h2>
+      <p>Searchable text matters because later review often starts with a keyword query rather than opening a visual file. That is why a txt sidecar remains useful even when PDF and webarchive already exist.</p>
+      <p>PNG meanwhile gives us a literal visual backup for tricky pages where archiving or PDF layout can differ slightly from the live screen.</p>
+    </section>
+
+    <section>
+      <h2>Section 4</h2>
+      <p>The content here is mostly filler, but it is structured filler. That helps confirm that heading hierarchy survives export and that text ordering remains sensible in the sidecar output.</p>
+      <p>Long pages often reveal clipping bugs, incomplete screenshot height, or rendering delays. This fixture gives us a simple deterministic target.</p>
+    </section>
+
+    <section>
+      <h2>Section 5</h2>
+      <p>Another paragraph ensures the file is long enough. Another paragraph ensures the file is long enough. Another paragraph ensures the file is long enough.</p>
+      <p>Another paragraph ensures the file is long enough. Another paragraph ensures the file is long enough. Another paragraph ensures the file is long enough.</p>
+    </section>
+
+    <section>
+      <h2>Section 6</h2>
+      <p>Final content closes the test. If the export works well, the heading, these paragraphs, and the overall polished styling should still be visible and readable in every saved format.</p>
+    </section>
+  </main>
+</body>
+</html>

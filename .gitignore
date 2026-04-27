@@ -1,0 +1,25 @@
+# macOS
+.DS_Store
+._*
+.AppleDouble
+.LSOverride
+
+# Xcode / Swift build artifacts
+build/
+DerivedData/
+.swiftpm/
+*.xcuserstate
+*.xcworkspace/xcuserdata/
+*.xcodeproj/xcuserdata/
+
+# Generated outputs
+out/
+saved-pages/
+
+# Stray top-level captures
+/*.pdf
+/*.webarchive
+/*.png
+
+# Allow these even though they match patterns above
+!test-pages/
